@@ -1,0 +1,23 @@
+diff --git a/lib/Solana/Sbpf.lean b/lib/Solana/Sbpf.lean
+index 40c5317..0a80f8d 100644
+--- a/lib/Solana/Sbpf.lean
++++ b/lib/Solana/Sbpf.lean
+@@ -455,6 +455,7 @@ partial def execute (m : Machine) (st0 : State) (programId : ByteArray) (metas :
+         let a1 := regs[1]!
+         let a2 := regs[2]!
+         let a3 := regs[3]!
++        let logged := logs.size
+         let mut result : UInt64 := 0
+         if id == sysLog then
+           units := units + (if a2 > 100 then a2 else 100)
+@@ -885,7 +886,9 @@ partial def execute (m : Machine) (st0 : State) (programId : ByteArray) (metas :
+         if status != finished then
+           break
+         if units > budget then
+-          -- a system call that the budget cannot pay for uses up whatever was left
++          -- a system call that the budget cannot pay for uses up whatever was left, and logs nothing
++          if logs.size > logged then
++            logs := logs.pop
+           units := budget
+           status := meterExceeded
+           break

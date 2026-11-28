@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["crates/quorum", "crates/oracle"]
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = "thin"
+codegen-units = 4

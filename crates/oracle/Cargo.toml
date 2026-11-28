@@ -1,0 +1,13 @@
+[package]
+name = "quorum-oracle"
+version = "0.1.0"
+edition = "2021"
+description = "Runs sBPF programs on Anza's interpreter and JIT and reports the outcome"
+license = "MIT"
+
+[[bin]]
+name = "quorum-oracle"
+path = "src/main.rs"
+
+[dependencies]
+solana-sbpf = { version = "=0.28.0", features = ["dev-context-only-utils"] }

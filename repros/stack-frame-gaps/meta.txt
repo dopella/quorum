@@ -1,0 +1,6 @@
+signature  lean status: access violation vs ok
+summary    lean disagrees with interp+jit: status access violation vs ok
+seed       4110034327360909526
+case       389
+reduced    163 ops -> 4 ops
+replay     quorum replay program.so --data 0000000000000000 --budget 100000 --stack-gaps on

@@ -1,0 +1,6 @@
+signature  lean logs (compute budget exceeded)
+summary    lean disagrees with interp+jit: log 970 differs: 0x400000000, 0x400000010, 0x0, 0x0, 0x0 vs <none>
+seed       12071041154104488468
+case       24
+reduced    123 ops -> 3 ops
+replay     quorum replay program.so --data 0000000000000000 --budget 100000

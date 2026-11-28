@@ -1,0 +1,12 @@
+[package]
+name = "quorum"
+version = "0.1.0"
+edition = "2021"
+description = "Differential fuzzer for sBPF virtual machines"
+license = "MIT"
+
+[[bin]]
+name = "quorum"
+path = "src/main.rs"
+
+[dependencies]
