@@ -1,5 +1,7 @@
 # quorum
 
+![ci](https://github.com/dopella/quorum/actions/workflows/ci.yml/badge.svg)
+
 differential fuzzer for sBPF virtual machines. it generates random valid programs, runs each one on three engines, and flags every program where they disagree.
 
 | engine | what it is |
