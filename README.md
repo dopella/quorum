@@ -62,7 +62,7 @@ MIT. the leansol patch in `patches/` contains leansol's source lines and stays u
 
 ## limits
 
-- the syscall surface is `sol_log_64_` and `sol_log_compute_units_`. their cost and ordering in the oracle follow Agave's rules, but the oracle links `solana-sbpf`, not Agave's syscall crate. widening this to the real syscalls is the obvious next step.
+- the syscall surface is `sol_log_64_` and `sol_log_compute_units_`. their ordering matches `agave-syscalls`, whose logging syscalls charge the meter before they write the log line (checked in the v3.1.8 and 4.0.0-rc.0 sources). the unit costs are modeled values, and the oracle links `solana-sbpf`, not that crate. widening this to the real syscalls is the obvious next step.
 - leansol only translates programs to machine code on CPUs that have the instructions it needs. on any other machine the run covers its interpreter only.
 - the oracle mirrors leansol's entry convention: `r1` is the input pointer and `r2` the instruction data pointer. leansol is moving fast, so rerun the fuzzer after pulling.
 - programs that read their own code bytes are not generated. the loader rewrites call immediates in memory, so leansol and Anza see different bytes there. it is a real difference but not a useful one.

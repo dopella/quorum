@@ -208,7 +208,7 @@ button { font: 12px var(--mono); color: var(--text); background: var(--line); bo
 <h2>minimized findings</h2>
 <div id="findings"></div>
 <p class="foot">
-  engines: <code>lean</code> is leansol, the Lean 4 sBPF vm. <code>interp</code> and <code>jit</code> are the interpreter and x86 jit from Anza's <code>solana-sbpf</code> 0.28.0. every program is an ELF produced by one writer and verified by Anza's verifier before any engine sees it. programs log their registers and a memory digest, so state differences surface even when execution succeeds. the syscall surface is limited to <code>sol_log_64_</code> and <code>sol_log_compute_units_</code>, modeled on Agave's cost and ordering rules.
+  engines: <code>lean</code> is leansol, the Lean 4 sBPF vm. <code>interp</code> and <code>jit</code> are the interpreter and x86 jit from Anza's <code>solana-sbpf</code> 0.28.0. every program is an ELF produced by one writer and verified by Anza's verifier before any engine sees it. programs log their registers and a memory digest, so state differences surface even when execution succeeds. the syscall surface is limited to <code>sol_log_64_</code> and <code>sol_log_compute_units_</code>, ordered like Agave's: the meter is charged before anything is logged. unit costs are modeled.
 </p>
 <script id="data" type="application/json">__DATA__</script>
 <script>

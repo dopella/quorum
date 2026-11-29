@@ -16,7 +16,7 @@ the loop logs until the budget runs out. leansol adds the 100 unit cost, emits t
 
 cause: in `lib/Solana/Sbpf.lean` the four logging syscalls push their line before the `units > budget` check, which comes after the syscall branch. the fix remembers the log count before the syscall and drops the new line if the meter ran out. see `patches/0001-meter-before-log.patch`. it applies cleanly to v0.14.0 and v0.16.0. with it applied, 100,000 of 100,000 programs agree on v0.16.0, and 670,000 of 670,000 on v0.14.0.
 
-caveat: the oracle's charge-then-act order is modeled on Agave, not taken from its syscall crate. confirm against `agave-syscalls` before filing upstream.
+checked against Agave: in `agave-syscalls`, each logging syscall calls `consume_compute_meter(...)?` before it writes anything, so a call the budget cannot pay for fails without logging (`SyscallLogU64`, `SyscallLogBpfComputeUnits`, `SyscallLogPubkey` and `SyscallLog`, in the v3.1.8 and 4.0.0-rc.0 sources). the oracle's unit costs are still modeled values, so unit counts are comparable between the engines but are not claimed to be Agave's exact numbers.
 
 ## 2. stack frame gaps (configuration, not a bug)
 
