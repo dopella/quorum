@@ -1,2 +1,4 @@
 target/
-quorum-out/
+quorum-out*/
+prover-fuzz-out/
+__pycache__/

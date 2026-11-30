@@ -51,12 +51,17 @@ needs a recent stable Rust. built and tested on 1.97; `solana-sbpf` 0.28.0 does 
 ```
 crates/quorum    generator, ELF writer, harness, minimizer, report
 crates/oracle    runs a program on the interpreter and the jit, prints outcomes
+prover-fuzz/     differential fuzzer for the leanc prover, in python
 repros/          minimized programs for each finding
 patches/         fix for leansol (MIT, same license as leansol)
 docs/            sample report
 ```
 
 `quorum` has no dependencies. only the oracle depends on `solana-sbpf`.
+
+## prover-fuzz
+
+a second tool in the same spirit: it fuzzes the prover in `leanc`, which removes runtime checks it can prove never fire, by compiling each generated program with and without `--keep-checks` and comparing the two. 43,988 programs, no differences, and a planted-bug control that the fuzzer catches. see [prover-fuzz/README.md](prover-fuzz/README.md).
 
 ## license
 
