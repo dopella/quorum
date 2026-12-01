@@ -61,7 +61,7 @@ docs/            sample report
 
 ## prover-fuzz
 
-a second tool in the same spirit: it fuzzes the prover in `leanc`, which removes runtime checks it can prove never fire, by compiling each generated program with and without `--keep-checks` and comparing the two. 43,988 programs, no differences, and a planted-bug control that the fuzzer catches. see [prover-fuzz/README.md](prover-fuzz/README.md).
+a second tool in the same spirit: it fuzzes the prover in `leanc`, which removes runtime checks it can prove never fire, by compiling each generated program with and without `--keep-checks` and comparing the two. 1,249,726 programs, no differences, and a planted-bug control that the fuzzer catches. see [prover-fuzz/README.md](prover-fuzz/README.md).
 
 ## license
 

@@ -3,6 +3,7 @@ import argparse
 import os
 import random
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -347,11 +348,18 @@ class Setup:
 
 
 def check(seed):
+    folder = tempfile.mkdtemp(prefix="provefuzz")
+    try:
+        return run_check(seed, folder)
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def run_check(seed, folder):
     made = generate(seed)
     if made is None:
         return seed, "skipped", None, None
     name, program = made
-    folder = tempfile.mkdtemp(prefix="provefuzz")
     source = os.path.join(folder, "p.lean")
     with open(source, "w") as handle:
         handle.write(program)

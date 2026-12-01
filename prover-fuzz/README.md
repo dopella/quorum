@@ -23,13 +23,13 @@ needs python 3.8 or newer and nothing else. options: `--seed`, `--count`, `--wor
 
 ## results
 
-against lean-Solana-client at `256e704` (29 Nov 2026), seeds 0 to 43,999:
+against lean-Solana-client between 29 Nov and 1 Dec 2026 (latest commit tested: `8599af8`):
 
 | | programs |
 | --- | --- |
-| compared | 43,988 |
+| compared | 1,249,726 |
 | builds differ | 0 |
-| discarded (did not compile in either mode) | 12 |
+| discarded (did not compile in either mode) | 274 |
 
 the prover removed 84% of the checks in `sound` programs and 76% in `edge` programs (the rest of those are loop bounds and other checks that are safe in both variants), so it is being exercised, not just skipped.
 
